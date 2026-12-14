@@ -1,0 +1,25 @@
+{
+  "name": "虾米码公众号连接器",
+  "name_zh": "虾米码公众号连接器",
+  "name_en": "XiamiMa WeChat OA Connector",
+  "description": "Manage a WeChat Official Account draft box (save drafts, upload media) and query backend analytics such as followers, article reads and messages. Drafts only, never mass-sends.",
+  "description_zh": "用你自己的公众号 AppID/AppSecret 管理草稿箱（存草稿、上传素材）并查询粉丝、图文阅读、消息等后台数据。只建草稿，绝不群发。凭证经加密通道传输，服务端不落盘。",
+  "description_en": "Use your own Official Account AppID/AppSecret to manage the draft box and query backend analytics (followers, reads, messages). Drafts only, never mass-sends. Credentials are sent over an encrypted channel and never stored on disk.",
+  "source": "xiami-ma-wechat-mp",
+  "type": "mcp",
+  "auth_mode": "token",
+  "version": "1.1.0",
+  "minWorkbuddyVersion": "4.23.0",
+  "examples_zh": [
+    "检查公众号连接器的连通状态",
+    "把这篇文章排版后存进公众号草稿箱",
+    "列出我的草稿并告诉我有多少篇",
+    "看看上周的粉丝增减和图文阅读数据"
+  ],
+  "examples_en": [
+    "Check the WeChat Official Account connector status",
+    "Format this article and save it as an official-account draft",
+    "List my drafts and tell me how many there are",
+    "Show me follower growth and article reads for last week"
+  ]
+}

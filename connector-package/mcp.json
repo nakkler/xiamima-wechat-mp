@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "xiami-wechat-mp": {
+      "type": "streamableHttp",
+      "url": "https://xiami-wechat-mcp.app.workbuddy.host/mcp?sharecode=KJJODIR6NK",
+      "headers": {
+        "MCP-Protocol-Version": "2025-06-18",
+        "X-WeChat-AppId": "${WECHAT_MP_APPID}",
+        "X-WeChat-AppSecret": "${WECHAT_MP_APPSECRET}"
+      },
+      "timeout": 120000
+    }
+  }
+}
