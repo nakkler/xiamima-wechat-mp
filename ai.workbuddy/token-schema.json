@@ -1,0 +1,30 @@
+{
+  "title": "连接虾米码公众号",
+  "title_en": "Connect XiamiMa WeChat OA",
+  "description": "填写公众号的 AppID 与 AppSecret（公众号后台「设置与开发 → 基本配置」中获取），并确保本机公网 IP 已加入接口 IP 白名单。凭证仅在本机加密保存。",
+  "description_en": "Enter your Official Account AppID and AppSecret (found under Settings and Development > Basic Configuration), and make sure your public IP is on the API whitelist. Credentials are stored encrypted on this machine only.",
+  "docUrl": "https://developers.weixin.qq.com/doc/oplatform/developers/dev/appid.md",
+  "docLabel": "如何获取 AppID 和 AppSecret",
+  "fields": [
+    {
+      "key": "WECHAT_MP_APPID",
+      "label": "AppID",
+      "label_en": "AppID",
+      "type": "text",
+      "required": true,
+      "placeholder": "wx0000000000000000",
+      "placeholder_en": "wx0000000000000000",
+      "description": "公众号 AppID，通常以 wx 开头",
+      "description_en": "Official Account AppID, usually starts with wx"
+    },
+    {
+      "key": "WECHAT_MP_APPSECRET",
+      "label": "AppSecret",
+      "label_en": "AppSecret",
+      "type": "password",
+      "required": true,
+      "description": "公众号 AppSecret，不会明文回显；若已冻结请先在后台解冻",
+      "description_en": "Official Account AppSecret; hidden after entry. Unfreeze it in the console first if frozen"
+    }
+  ]
+}
