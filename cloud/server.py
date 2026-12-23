@@ -636,8 +636,9 @@ def main():
     port = os.environ.get("PORT")
     if port:
         port = int(port)
-        server = ThreadingHTTPServer(("0.0.0.0", port), MCPHandler)
-        log("streamable-http 服务已启动，监听 0.0.0.0:%d" % port)
+        host = os.environ.get("HOST", "0.0.0.0")
+        server = ThreadingHTTPServer((host, port), MCPHandler)
+        log("streamable-http 服务已启动，监听 %s:%d" % (host, port))
         try:
             server.serve_forever()
         except KeyboardInterrupt:

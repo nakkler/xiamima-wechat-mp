@@ -43,8 +43,14 @@ class WechatError(ToolError):
 
 
 def log(message):
-    sys.stderr.write("[%s] %s\n" % (SERVER_NAME, message))
-    sys.stderr.flush()
+    text = "[%s] %s\n" % (SERVER_NAME, message)
+    buf = getattr(sys.stderr, "buffer", None)
+    if buf is not None:
+        buf.write(text.encode("utf-8", errors="replace"))
+        buf.flush()
+    else:
+        sys.stderr.write(text)
+        sys.stderr.flush()
 
 
 # ---------------------------------------------------------------------------
@@ -52,7 +58,9 @@ def log(message):
 # ---------------------------------------------------------------------------
 
 def send_jsonrpc(payload):
-    sys.stdout.write(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n")
+    # ensure_ascii=True：把中文写成 \uXXXX 纯 ASCII JSON，
+    # 避免 Windows 下客户端按本地代码页(GBK)解码 UTF-8 时乱码或截断。
+    sys.stdout.write(json.dumps(payload, ensure_ascii=True, separators=(",", ":")) + "\n")
     sys.stdout.flush()
 
 
@@ -638,8 +646,21 @@ def handle_request(request):
 
 
 def main():
-    for raw_line in sys.stdin:
-        line = raw_line.strip()
+    # 强制按 UTF-8 字节流读取，绕开 Windows 本地代码页(GBK/CP936)导致的
+    # 中文解码崩溃或字符截断；若客户端确实发了 GBK，则回退按 GBK 解析。
+    stdin_buf = getattr(sys.stdin, "buffer", None)
+    if stdin_buf is not None:
+        raw_lines = stdin_buf
+    else:
+        raw_lines = sys.stdin
+    for raw_line in raw_lines:
+        if isinstance(raw_line, bytes):
+            try:
+                line = raw_line.decode("utf-8").strip()
+            except UnicodeDecodeError:
+                line = raw_line.decode("gbk", errors="replace").strip()
+        else:
+            line = raw_line.strip()
         if not line:
             continue
         try:
